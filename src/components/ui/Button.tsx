@@ -18,12 +18,15 @@ export default function Button({
   onClick,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 px-5 py-[15px] rounded-[50px] text-base font-medium bg-[#F0F2F5] text-[#315C4A] border border-white/40 shadow-btn transition-all duration-200 hover:bg-white";
+    "inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors duration-200";
 
   const variants = {
-    primary: "",
-    secondary: "",
-    outline: "",
+    primary:
+      "bg-action-green-dark text-paper hover:bg-forest",
+    secondary:
+      "border border-line bg-white/60 text-ink hover:bg-white",
+    outline:
+      "border border-line bg-transparent text-ink hover:bg-white/40",
   };
 
   const content = (
@@ -44,7 +47,7 @@ export default function Button({
   }
 
   return (
-    <button className={classes} onClick={onClick}>
+    <button type="button" className={classes} onClick={onClick}>
       {content}
     </button>
   );

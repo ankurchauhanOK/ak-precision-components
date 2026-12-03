@@ -128,21 +128,21 @@ export default function VideoPlayer({ src, className = "" }: VideoPlayerProps) {
   }, [togglePlay]);
 
   const controlClass =
-    "flex items-center justify-center gap-2 rounded-full h-10 px-4 md:h-[60px] md:px-5 bg-[#F0F2F5] border border-white/40 shadow-btn text-[#315C4A] text-sm font-medium transition-all duration-200 hover:bg-white";
+    "flex h-[52px] items-center justify-center gap-2 rounded-full border border-line bg-white/70 px-4 text-[14px] font-medium text-forest shadow-btn transition-colors duration-200 hover:bg-white";
 
   return (
     <div
       ref={containerRef}
-      className={`w-full rounded-[32px] border shadow-soft ${
+      className={`w-full rounded-[24px] border shadow-soft ${
         fullscreen
           ? "bg-deep-forest border-transparent"
-          : "bg-white border-light-sage"
+          : "bg-white/55 border-line"
       } ${className}`}
     >
       <div className="p-3">
-        <div className="relative w-full rounded-[32px] bg-deep-forest flex items-center justify-center">
+        <div className="relative w-full rounded-[18px] bg-deep-forest flex items-center justify-center">
           <div
-            className={`relative aspect-[16/9] rounded-[32px] overflow-hidden flex-shrink-0 ${
+            className={`relative aspect-[16/9] rounded-[18px] overflow-hidden flex-shrink-0 ${
               fullscreen
                 ? "h-[calc(100dvh-160px)] w-auto max-w-full"
                 : "w-full"
@@ -187,7 +187,7 @@ export default function VideoPlayer({ src, className = "" }: VideoPlayerProps) {
 
       <div
         className={`flex items-center gap-2 px-4 py-4 ${
-          fullscreen ? "bg-transparent" : "rounded-b-[31px]"
+          fullscreen ? "bg-transparent" : "rounded-b-[22px]"
         }`}
       >
         <button
@@ -233,7 +233,7 @@ export default function VideoPlayer({ src, className = "" }: VideoPlayerProps) {
         >
           <div
             className={`relative h-1 w-full rounded-full overflow-hidden ${
-              fullscreen ? "bg-white/20" : "bg-[#D4DDD8]"
+              fullscreen ? "bg-white/20" : "bg-line"
             }`}
           >
             <div
@@ -249,7 +249,7 @@ export default function VideoPlayer({ src, className = "" }: VideoPlayerProps) {
 
         <span
           className={`text-xs tabular-nums font-medium hidden md:inline ${
-            fullscreen ? "text-light-sage" : "text-sage"
+            fullscreen ? "text-paper" : "text-ink-muted"
           }`}
         >
           {formatTime(progress * duration)}

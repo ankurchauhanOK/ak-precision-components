@@ -33,41 +33,39 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="jv-shell rounded-b-[29px] bg-ink text-paper">
-      <div className="jv-container border-t border-line-dark py-12 md:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr] lg:gap-16">
+    <footer className="border-t border-line bg-paper text-ink">
+      <div className="jv-container py-14 md:py-16">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
           <div>
             <Link
               href="/"
-              className="inline-flex items-baseline text-[22px] font-semibold tracking-[-0.03em]"
+              className="inline-flex items-baseline text-[24px] font-semibold tracking-[-0.04em] text-ink"
             >
-              AKPC<span className="text-signal">.</span>
+              AKPC<span className="text-action-green-dark">.</span>
             </Link>
-            <p className="mt-1 jv-label text-ink-muted-dark">
-              Precision Components
-            </p>
-            <p className="mt-5 max-w-[300px] text-[13px] leading-[1.65] text-[#b9beb8]">
+            <p className="meta-label mt-2 text-ink-muted">Precision Components</p>
+            <p className="mt-5 max-w-[300px] text-[15px] leading-[1.65] text-ink-muted">
               Precision component manufacturing, factory software and an
               expanding industrial partner network.
             </p>
-            <p className="mt-8 jv-label text-ink-muted-dark">
+            <p className="meta-label mt-8 text-ink-muted">
               Rudrapur · Uttarakhand · India
             </p>
           </div>
 
           <nav
-            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4"
+            className="grid grid-cols-1 gap-x-6 gap-y-10 text-left sm:grid-cols-2 md:gap-x-10"
             aria-label="Footer"
           >
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
-                <h2 className="jv-label text-ink-muted-dark">{title}</h2>
-                <ul className="mt-4 space-y-2.5">
+                <h2 className="meta-label text-ink-muted">{title}</h2>
+                <ul className="mt-4 space-y-3">
                   {links.map((link) => (
                     <li key={`${title}-${link.label}`}>
                       <Link
                         href={link.href}
-                        className="text-[13px] font-normal leading-[1.5] text-[#d9d6cc] transition-colors hover:text-paper"
+                        className="text-[14px] font-normal leading-[1.5] text-ink-muted transition-colors duration-200 hover:text-ink"
                       >
                         {link.label}
                       </Link>
@@ -79,7 +77,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line-dark pt-6 text-[11px] text-ink-muted-dark sm:flex-row sm:items-center sm:justify-between md:mt-16">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-ink-muted sm:flex-row sm:items-center sm:justify-between md:mt-16">
           <p className="font-mono uppercase tracking-[0.12em]">
             &copy; {new Date().getFullYear()} AK Precision Components
           </p>

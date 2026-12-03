@@ -1,31 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --deep-forest: #17251F;
-  --forest: #315C4A;
-  --action-green: #5D8F68;
-  --action-green-dark: #4A7556;
-  --sage: #A8B9AD;
-  --light-sage: #C9D6CE;
-  --warm-bg: #EFEFEF;
-  --viewport-bg: #E8E8E8;
-  --nav-text: #52695D;
-  --nav-icon: #6F887B;
-  --white: #FFFFFF;
-  --black: #0A0A0A;
+  --deep-forest: #17251f;
+  --forest: #315c4a;
+  --action-green: #5d8f68;
+  --action-green-dark: #4a7556;
+  --sage: #a8b9ad;
+  --light-sage: #c9d6ce;
+  --warm-bg: #efefef;
+  --viewport-bg: #e8e8e8;
+  --nav-text: #52695d;
+  --nav-icon: #6f887b;
+  --white: #ffffff;
+  --black: #0a0a0a;
 
-  /* Editorial manufacturing palette — a warmer paper and a near-black
-     forest used for the full-bleed sections, with AKPC green as the signal. */
+  /* One continuous warm-paper surface for editorial pages. */
   --paper: #f5f3ec;
   --paper-deep: #ebe8df;
-  --ink: #0b0f0c;
+  --ink: #17251f;
   --ink-soft: #141a16;
   --ink-muted: #5d645f;
   --ink-muted-dark: #a7ada6;
-  --line: rgba(11, 15, 12, 0.14);
+  --line: rgba(23, 37, 31, 0.14);
   --line-dark: rgba(245, 243, 236, 0.14);
   --signal: #5d8f68;
   --signal-light: #8fb79a;
+
+  /* Light technical drawings. */
+  --art-bg: #f5f3ec;
+  --art-grid: rgba(23, 37, 31, 0.055);
+  --art-glow: rgba(201, 214, 206, 0.36);
+  --art-line: #315c4a;
+  --art-line-soft: #52695d;
+  --art-accent: #5d8f68;
+  --art-metal: rgba(255, 255, 255, 0.55);
 
   /* Typography system */
   --font-primary: var(--font-inter), "Inter", ui-sans-serif, system-ui,
@@ -35,8 +43,8 @@
 
   --text-section-label: 0.875rem;
   --text-section-description: 1.5rem;
-  --text-card-title: 1.0625rem;
-  --text-card-description: 0.9375rem;
+  --text-card-title: 1.1875rem;
+  --text-card-description: 1rem;
   --text-navigation: 1rem;
 
   --weight-regular: 400;
@@ -71,21 +79,21 @@
   --font-mono: var(--font-geist-mono);
   --font-technical: var(--font-geist-mono);
   --font-display: var(--font-inter);
-  --shadow-soft: 0 12px 32px rgba(23, 37, 31, 0.08);
-  --shadow-btn: 0 1.67px 4.18px rgba(181, 186, 203, 0.31),
-    0 17.57px 10.88px rgba(181, 187, 203, 0.16),
-    0 31.8px 12.55px rgba(181, 187, 203, 0.05),
-    0 50.2px 14.23px rgba(181, 187, 203, 0.01),
-    inset 0 7px 32px 1px rgba(255, 255, 255, 1);
-  --animate-fade-in: fade-in 0.6s ease-out forwards;
-  --animate-fade-up: fade-up 0.6s ease-out forwards;
-  --animate-slide-in-right: slide-in-right 0.6s ease-out forwards;
+  --shadow-soft: 0 18px 60px rgba(23, 37, 31, 0.09);
+  --shadow-btn: 0 1px 2px rgba(23, 37, 31, 0.08);
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-fade-up: fade-up 0.5s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.5s ease-out forwards;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-primary);
+  }
+
+  body {
+    color: var(--ink);
   }
 
   h1,
@@ -96,6 +104,16 @@
   h6 {
     font-family: var(--font-primary);
   }
+
+  ::selection {
+    background: var(--light-sage);
+    color: var(--deep-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--action-green-dark);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -104,16 +122,17 @@
   .section-label {
     font-family: var(--font-primary);
     font-size: var(--text-section-label);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-medium);
     line-height: 1.4;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  /* Primary descriptive content — prominent, medium weight, readable. */
+  /* Primary descriptive content — prominent, medium weight, readable.
+     This is the KREE8 24px descriptive register translated to AKPC. */
   .section-description {
     font-family: var(--font-primary);
-    font-size: var(--text-section-description);
+    font-size: 1.25rem;
     font-weight: var(--weight-medium);
     line-height: 1.6;
     letter-spacing: -0.015em;
@@ -125,7 +144,7 @@
     font-family: var(--font-primary);
     font-weight: var(--weight-semibold);
     line-height: 1.1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   .section-title {
@@ -139,15 +158,15 @@
   .card-title {
     font-family: var(--font-primary);
     font-size: var(--text-card-title);
-    font-weight: var(--weight-semibold);
-    line-height: 1.4;
+    font-weight: var(--weight-medium);
+    line-height: 1.3;
     letter-spacing: -0.01em;
   }
 
   .card-description {
     font-family: var(--font-primary);
     font-size: var(--text-card-description);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
     line-height: 1.6;
     letter-spacing: -0.005em;
   }
@@ -166,155 +185,170 @@
     font-size: 0.6875rem;
     font-weight: var(--weight-medium);
     line-height: 1.4;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  /* Editorial manufacturing system — technical labels, display headings,
-     and the full-bleed light/dark section rhythm used on the homepage. */
+  /* Editorial system — technical labels, display headings, and a continuous
+     light section rhythm shared by the homepage and supporting pages. */
   .jv-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-technical);
-    font-size: 0.6875rem;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .jv-eyebrow::before {
-    content: "";
     display: block;
-    width: 26px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.55;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .jv-display {
     font-family: var(--font-primary);
-    font-size: 1.875rem;
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.032em;
+    font-size: clamp(1.75rem, 2.2vw, 2.125rem);
+    font-weight: var(--weight-semibold);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     text-wrap: balance;
-  }
-
-  @media (min-width: 768px) {
-    .jv-display {
-      font-size: 2.25rem;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .jv-display {
-      font-size: clamp(2.5rem, 3.6vw, 3.85rem);
-    }
   }
 
   .jv-heading {
     font-family: var(--font-primary);
-    font-size: clamp(2rem, 3.4vw, 3.25rem);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.028em;
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
+    font-weight: var(--weight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   .jv-lede {
     font-family: var(--font-primary);
-    font-size: 1.0625rem;
-    font-weight: 400;
-    line-height: 1.65;
-    letter-spacing: -0.005em;
+    font-size: 1.25rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.6;
+    letter-spacing: -0.015em;
     text-wrap: pretty;
   }
 
   .jv-label {
     font-family: var(--font-technical);
-    font-size: 0.625rem;
-    font-weight: 400;
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
     line-height: 1.5;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   .jv-section {
-    padding-block: clamp(4.5rem, 9vw, 8.75rem);
+    padding-block: 3.5rem;
   }
 
+  /* Sections span the panel; the container below controls the reading width. */
   .jv-shell {
-    margin-inline: -0.75rem;
-  }
-
-  @media (min-width: 768px) {
-    .jv-shell {
-      margin-inline: -4rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .jv-shell {
-      margin-inline: -7.5rem;
-    }
+    width: 100%;
   }
 
   .jv-container {
     width: 100%;
-    padding-inline: 1.5rem;
+    max-width: 924px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  @media (min-width: 768px) {
-    .jv-container {
-      padding-inline: 2rem;
-    }
+  .jv-reading {
+    max-width: 660px;
   }
 
-  @media (min-width: 1280px) {
-    .jv-container {
-      padding-inline: 2rem;
-    }
+  /* Light engineering-paper surface used behind the technical illustrations.
+     The grid is CSS rather than SVG, so no SVG IDs can collide. */
+  .technical-art-surface {
+    background-color: var(--art-bg);
+    background-image:
+      radial-gradient(circle at 50% 44%, var(--art-glow) 0%, transparent 64%),
+      linear-gradient(to right, var(--art-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--art-grid) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      40px 40px,
+      40px 40px;
+  }
+
+  .technical-art-surface svg * {
+    vector-effect: non-scaling-stroke;
   }
 }
 
-@media (max-width: 1024px) {
-  .section-description {
+@media (min-width: 768px) {
+  .section-description,
+  .jv-lede {
     font-size: 1.375rem;
+  }
+
+  .jv-container {
+    padding-inline: 2rem;
+  }
+
+  .jv-section {
+    padding-block: 5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-description,
+  .jv-lede {
+    font-size: 1.5rem;
+  }
+
+  .jv-section {
+    padding-block: 7rem;
   }
 }
 
 @media (max-width: 640px) {
-  .section-description {
-    font-size: 1.1875rem;
-    line-height: 1.55;
-  }
-
   .card-description {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(24px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes jv-scan {
-  0% { left: 0; }
-  50% { left: calc(100% - 5px); }
-  100% { left: 0; }
+  0% {
+    left: 0;
+  }
+  50% {
+    left: calc(100% - 5px);
+  }
+  100% {
+    left: 0;
+  }
 }
 
 .jv-scan-dot {
@@ -322,6 +356,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .jv-scan-dot {
     animation: none;
     left: 0;

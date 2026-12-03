@@ -4,7 +4,6 @@ type SectionHeaderProps = {
   eyebrow: string;
   headingLines: string[];
   description?: string;
-  dark?: boolean;
   className?: string;
   headingClassName?: string;
   headingId?: string;
@@ -14,27 +13,18 @@ export default function SectionHeader({
   eyebrow,
   headingLines,
   description,
-  dark = false,
   className = "",
   headingClassName = "",
   headingId,
 }: SectionHeaderProps) {
   return (
     <AnimatedSection className={className}>
-      <div className="grid gap-8 xl:grid-cols-[1.2fr_0.8fr] xl:items-start xl:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16">
         <div>
-          <p
-            className={`jv-eyebrow ${
-              dark ? "text-ink-muted-dark" : "text-ink-muted"
-            }`}
-          >
-            {eyebrow}
-          </p>
+          <p className="jv-eyebrow text-ink-muted">{eyebrow}</p>
           <h2
             id={headingId}
-            className={`jv-display mt-4 max-w-[560px] ${
-              dark ? "text-paper" : "text-ink"
-            } ${headingClassName}`}
+            className={`jv-display mt-4 max-w-[560px] text-ink ${headingClassName}`}
           >
             {headingLines.map((line) => (
               <span key={line} className="block">
@@ -44,14 +34,8 @@ export default function SectionHeader({
           </h2>
         </div>
         {description ? (
-          <div className="xl:pt-9">
-            <p
-              className={`jv-lede max-w-[460px] ${
-                dark ? "text-[#d9d6cc]" : "text-ink-muted"
-              }`}
-            >
-              {description}
-            </p>
+          <div className="lg:pt-1">
+            <p className="jv-lede max-w-[460px] text-ink-muted">{description}</p>
           </div>
         ) : null}
       </div>

@@ -1,34 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import VideoPlayer from "@/components/ui/VideoPlayer";
 import { videoStory } from "@/data/smartFactory";
 
 export default function PrecisionInMotionSection() {
   return (
-    <section className="jv-shell bg-paper pt-2 pb-6 md:pt-0 md:pb-24">
-      <div className="jv-container">
+    <section className="jv-shell border-t border-line bg-paper">
+      <div className="jv-container py-10 md:py-14 xl:py-16">
         <div className="flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mt-0 md:mt-0 w-full"
-          >
-            <VideoPlayer src={videoStory.videoSrc} />
-          </motion.div>
+          <AnimatedSection className="w-full">
+            <div className="mx-auto w-full max-w-[860px]">
+              <VideoPlayer src={videoStory.videoSrc} />
+            </div>
+          </AnimatedSection>
 
-          <AnimatedSection delay={0.1}>
-            <div className="mt-4 md:mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3">
+          <AnimatedSection delay={0.05}>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:mt-7">
               {videoStory.steps.map((step, i) => (
-                <span key={step} className="flex items-center gap-2 md:gap-3">
-                  <span className="text-xs font-medium text-sage uppercase tracking-[0.2em]">
-                    {step}
-                  </span>
+                <span key={step} className="flex items-center gap-3">
+                  <span className="meta-label text-ink-muted">{step}</span>
                   {i < videoStory.steps.length - 1 && (
-                    <span className="text-forest text-xs" aria-hidden>
+                    <span className="text-action-green" aria-hidden>
                       →
                     </span>
                   )}

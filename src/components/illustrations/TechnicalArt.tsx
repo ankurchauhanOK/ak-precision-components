@@ -19,36 +19,13 @@ type ArtProps = {
   className?: string;
 };
 
-const LINE = "#D9D6CC";
-const LINE_SOFT = "#8A918A";
-const ACCENT = "#86AE8F";
-
-function Defs() {
-  return (
-    <defs>
-      <pattern id="tech-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E9E6DC" strokeWidth="0.5" opacity="0.07" />
-      </pattern>
-      <radialGradient id="tech-glow" cx="50%" cy="46%" r="62%">
-        <stop offset="0%" stopColor="#3C5A48" stopOpacity="0.4" />
-        <stop offset="58%" stopColor="#17251F" stopOpacity="0.18" />
-        <stop offset="100%" stopColor="#080B09" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id="tech-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#F5F2E8" stopOpacity="0.11" />
-        <stop offset="52%" stopColor="#F5F2E8" stopOpacity="0.02" />
-        <stop offset="100%" stopColor="#F5F2E8" stopOpacity="0.07" />
-      </linearGradient>
-    </defs>
-  );
-}
+const LINE = "var(--art-line)";
+const LINE_SOFT = "var(--art-line-soft)";
+const ACCENT = "var(--art-accent)";
 
 function Frame() {
   return (
     <g aria-hidden="true">
-      <rect width="800" height="600" fill="#080B09" />
-      <rect width="800" height="600" fill="url(#tech-grid)" />
-      <rect width="800" height="600" fill="url(#tech-glow)" />
       <g stroke={LINE_SOFT} strokeWidth="0.8" opacity="0.32" fill="none">
         <path d="M24 24h34M24 24v34M776 24h-34M776 24v34M24 576h34M24 576v-34M776 576h-34M776 576v-34" />
       </g>
@@ -75,9 +52,8 @@ function Cross({ x, y, r = 13 }: { x: number; y: number; r?: number }) {
 function ShaftArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5" strokeLinejoin="round">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5" strokeLinejoin="round">
         <path d="M178 268c-18 0-32 15-32 34s14 34 32 34l46 10c22 5 38 21 40 43l4 33c1 11 10 19 21 19h50c12 0 21-9 21-21v-37c0-14 8-27 21-33l72-34c9-4 14-12 14-22V240c0-10-5-18-14-22l-72-34c-13-6-21-19-21-33v-37c0-12-9-21-21-21h-50c-11 0-20 8-21 19l-4 33c-2 22-18 38-40 43z" />
       </g>
       <g fill="none" stroke={LINE} strokeWidth="1.35">
@@ -121,9 +97,8 @@ function ShaftArt() {
 function BushingArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <path d="M214 262c-38 0-68 20-68 44s30 44 68 44h288c37 0 66-20 66-44s-29-44-66-44z" />
         <path d="M214 262c-38 0-68 20-68 44s30 44 68 44" fill="none" />
       </g>
@@ -173,9 +148,8 @@ function HubArt() {
   };
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <path d="M238 226c-15 0-27 18-27 40v92c0 22 12 40 27 40h96c39 0 73-14 104-41l80-68c12-10 19-26 19-42s-7-32-19-42l-80-68c-31-27-65-41-104-41h-96c-15 0-27 18-27 40z" />
       </g>
       <g fill="none" stroke={LINE} strokeWidth="1.35">
@@ -220,9 +194,8 @@ function HubArt() {
 function BracketArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5" strokeLinejoin="round">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5" strokeLinejoin="round">
         <path d="M194 404l254-74 196 46-254 76z" />
         <path d="M194 404v34l254 46 196-52v-36l-196 46z" />
         <path d="M390 394v-196l196 48v196z" />
@@ -283,9 +256,8 @@ function BracketArt() {
 function HousingArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.55" strokeLinejoin="round">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.55" strokeLinejoin="round">
         <path d="M180 226l300-62 146 58-300 66z" />
         <path d="M180 226v248l146 58V284z" />
         <path d="M326 532l300-66V218l-146-54z" />
@@ -340,13 +312,12 @@ function HousingArt() {
 function AssemblyArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
       <g fill="none" stroke={ACCENT} strokeWidth="0.9" opacity="0.55">
         <path d="M130 412l560-146" strokeDasharray="5 8" />
         <path d="M187 396l-20-10M329 356l-20-10M479 314l-20-10M628 272l-20-10" />
       </g>
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.4">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.4">
         <path d="M130 368l52-18 56 18-52 20z" />
         <path d="M130 368v44l52 20v-44z" />
         <path d="M182 388l56-20v44l-56 20z" />
@@ -391,9 +362,8 @@ function AssemblyArt() {
 function RotorArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <ellipse cx="350" cy="318" rx="170" ry="164" />
         <path d="M350 154c94 0 170 73 170 164s-76 164-170 164" fill="none" />
       </g>
@@ -421,7 +391,7 @@ function RotorArt() {
         })}
         <path d="M350 138v360M178 318h344" strokeDasharray="4 6" opacity="0.35" />
       </g>
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.45">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.45">
         <path d="M516 208c28-10 58-4 78 16 11 11 16 26 14 41l-14 104c-3 23-22 40-45 40h-16c-14 0-25-11-25-25V233c0-12 3-20 8-25z" />
         <path d="M518 334l66-24v36l-66 24z" />
       </g>
@@ -446,9 +416,8 @@ function RotorArt() {
 function GearPumpArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <path d="M178 256l236-62 208 66-236 64z" />
         <path d="M178 256v156l208 74V322z" />
         <path d="M386 486l236-64V258l-208-64z" />
@@ -491,9 +460,8 @@ function GearPumpArt() {
 function PtoArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.45">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.45">
         <path d="M124 298l78-20 38 34-78 22z" />
         <path d="M162 312l38-34 6 42-38 34z" />
         <path d="M166 270l32-10 16 18-32 12z" />
@@ -538,9 +506,8 @@ function PtoArt() {
 function PillowBlockArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <path d="M188 412l244-64 180 58-244 66z" />
         <path d="M188 412v36l180 58 244-66v-36l-244 66z" />
         <path d="M250 390h190l60-30H310z" />
@@ -575,9 +542,8 @@ function PillowBlockArt() {
 function FixtureArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.5">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.5">
         <path d="M160 382l300-78 220 62-300 82z" />
         <path d="M160 382v36l220 66 300-82v-36l-300 82z" />
         <path d="M304 342l84-22 62 18-84 24z" />
@@ -616,9 +582,8 @@ function FixtureArt() {
 function InspectionArt() {
   return (
     <svg viewBox="0 0 800 600" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <Defs />
       <Frame />
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.45">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.45">
         <path d="M120 436l300-82 260 72-300 86z" />
         <path d="M120 436v34l260 76 300-86v-34l-300 86z" />
         <path d="M286 370l90-24 56 32-90 26z" />
@@ -632,7 +597,7 @@ function InspectionArt() {
         <ellipse cx="350" cy="414" rx="34" ry="30" transform="rotate(-14 350 414)" />
         <ellipse cx="350" cy="414" rx="18" ry="16" transform="rotate(-14 350 414)" />
       </g>
-      <g fill="url(#tech-metal)" stroke={LINE} strokeWidth="1.4">
+      <g fill="var(--art-metal)" stroke={LINE} strokeWidth="1.4">
         <path d="M486 218l70-20 14 34-70 22z" />
         <path d="M486 218l-38 30 6 14 36-22z" />
         <path d="M448 248l-64 52 10 12 62-50z" />
@@ -709,13 +674,6 @@ function BadgeArt({ variant }: { variant: "caliper" | "gauge" | "drawing" | "fin
   );
   return (
     <svg viewBox="0 0 300 300" className="h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs>
-        <pattern id="badge-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0v24" fill="none" stroke="#E9E6DC" strokeWidth="0.5" opacity="0.06" />
-        </pattern>
-      </defs>
-      <rect width="300" height="300" fill="#0B0F0C" />
-      <rect width="300" height="300" fill="url(#badge-grid)" />
       <g stroke={ACCENT} strokeWidth="1" opacity="0.45" fill="none">
         <path d="M10 10h16M10 10v16M290 10h-16M290 10v16M10 290h16M10 290v-16M290 290h-16M290 290v-16" />
         <circle cx="150" cy="150" r="104" strokeDasharray="3 7" opacity="0.4" />
@@ -774,5 +732,5 @@ export default function TechnicalArt({ variant, className = "" }: ArtProps) {
       content = <ShaftArt />;
   }
 
-  return <div className={className}>{content}</div>;
+  return <div className={`technical-art-surface ${className}`}>{content}</div>;
 }

@@ -9,7 +9,6 @@ import ProcessSection from "@/components/home/ProcessSection";
 import QualitySection from "@/components/home/QualitySection";
 import BusinessSolutionsSection from "@/components/home/BusinessSolutionsSection";
 import ContactSection from "@/components/home/ContactSection";
-import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
       <QualitySection />
       <BusinessSolutionsSection />
       <ContactSection />
-      <Footer />
     </>
   );
 }

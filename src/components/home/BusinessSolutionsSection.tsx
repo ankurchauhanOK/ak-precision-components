@@ -1,114 +1,69 @@
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeader from "@/components/home/editorial/SectionHeader";
 import { businessSolutions } from "@/data/homepage";
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
-      <path
-        d="M3 11L11 3M11 3H5M11 3V9"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-    </svg>
-  );
-}
-
 export default function BusinessSolutionsSection() {
   return (
-    <section
-      id="solutions"
-      className="jv-shell bg-paper text-ink"
-      aria-labelledby="solutions-heading"
-    >
-      <div className="jv-container py-16 md:py-[140px]">
+    <section className="jv-shell jv-section border-t border-line bg-paper">
+      <div className="jv-container">
         <SectionHeader
-          headingId="solutions-heading"
           eyebrow={businessSolutions.eyebrow}
           headingLines={businessSolutions.headingLines}
           description={businessSolutions.description}
-          headingClassName="text-ink"
         />
 
-        <div className="mt-12 grid grid-cols-1 border-t border-line lg:grid-cols-2 md:mt-16">
+        <div className="mt-10 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-2">
           {businessSolutions.items.map((item, index) => (
-            <AnimatedSection
-              key={item.number}
-              delay={Math.min(index * 0.08, 0.16)}
-              className={`flex flex-col border-b border-line pb-10 pt-8 md:pb-12 md:pt-10 ${
-                index === 0
-                  ? "lg:border-r lg:pr-10 xl:pr-16"
-                  : "lg:pl-10 xl:pl-16"
-              }`}
-            >
-              <div className="flex items-baseline gap-4">
-                <span className="jv-label text-action-green-dark">
-                  {item.number}
-                </span>
-                <h3 className="text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.025em]">
-                  {item.title}
-                </h3>
-              </div>
-              <p className="jv-lede mt-4 max-w-[420px] text-ink-muted">
-                {item.description}
-              </p>
-
-              <ul className="mt-8 border-t border-line">
-                {item.links.map((link) => (
-                  <li key={`${item.number}-${link.label}`}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center justify-between gap-4 border-b border-line py-3.5 text-[15px] font-medium tracking-[-0.01em] text-ink transition-colors hover:text-action-green-dark"
-                    >
-                      {link.label}
-                      <span className="text-ink-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        <ArrowIcon />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={item.href}
-                className="group mt-7 inline-flex items-center gap-2.5 self-start text-sm font-medium text-ink"
-              >
-                {item.cta}
-                <span
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
+            <AnimatedSection key={item.number} delay={index * 0.04}>
+              <article className="flex h-full flex-col border-t border-line pt-6">
+                <span className="meta-label text-action-green-dark">{item.number}</span>
+                <h3 className="section-title mt-5 text-[26px] text-ink">{item.title}</h3>
+                <p className="card-description mt-4 max-w-[420px] text-ink-muted">
+                  {item.description}
+                </p>
+                <ul className="mt-7">
+                  {item.links.map((link) => (
+                    <li key={link.label} className="border-t border-line">
+                      <Link
+                        href={link.href}
+                        className="flex items-center justify-between gap-4 py-3.5 text-[15px] font-medium text-ink transition-colors hover:text-forest"
+                      >
+                        {link.label}
+                        <ArrowUpRightIcon className="h-4 w-4 text-ink-muted" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={item.href}
+                  className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-forest transition-colors hover:text-action-green-dark"
                 >
-                  →
-                </span>
-              </Link>
+                  {item.cta}
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+                </Link>
+              </article>
             </AnimatedSection>
           ))}
         </div>
 
-        <AnimatedSection delay={0.1}>
-          <Link
-            href={businessSolutions.smartFactory.href}
-            className="group mt-10 flex flex-col gap-5 border-y border-line py-6 transition-colors hover:border-ink/30 md:mt-14 md:flex-row md:items-center md:justify-between md:py-7"
-          >
-            <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-8">
-              <span className="jv-label whitespace-nowrap text-action-green-dark">
-                {businessSolutions.smartFactory.label}
-              </span>
-              <p className="max-w-[520px] text-[16px] font-medium leading-[1.4] tracking-[-0.01em]">
+        <AnimatedSection delay={0.08}>
+          <div className="mt-10 flex flex-col gap-4 rounded-[24px] border border-line bg-white/55 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8 lg:mt-14">
+            <div>
+              <p className="meta-label text-ink-muted">{businessSolutions.smartFactory.label}</p>
+              <p className="card-description mt-2 max-w-[560px] text-ink">
                 {businessSolutions.smartFactory.description}
               </p>
             </div>
-            <span className="inline-flex flex-none items-center gap-2.5 text-sm font-medium">
-              Explore Smart Factory
-              <span
-                className="transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </span>
-          </Link>
+            <Link
+              href={businessSolutions.smartFactory.href}
+              className="inline-flex flex-shrink-0 items-center gap-2 text-[15px] font-medium text-forest transition-colors hover:text-action-green-dark"
+            >
+              {businessSolutions.smartFactory.label}
+              <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
         </AnimatedSection>
       </div>
     </section>

@@ -126,7 +126,7 @@ export const capacitySection = {
   headingLines: ["Built for your", "production requirements."],
   description:
     "From component development to recurring manufacturing requirements, AKPC brings CNC and VMC machining together to support customer-specific production needs.",
-  image: "/images/manufacturing/jyoti-dx-200.png",
+  image: "/images/jyoti-dx-200.png",
   imageAlt:
     "Jyoti DX 200 CNC turning centre on the AK Precision Components shop floor",
   specs: [
