@@ -27,9 +27,9 @@ function HeadlineLine({ segments }: { segments: { text: string; color: string }[
 
 export default function HeroSection() {
   return (
-    <section className="bg-warm-bg pt-8 pb-8 md:pt-24 md:pb-20">
-      <div className="w-full">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+    <section className="jv-shell rounded-t-[29px] bg-paper pt-8 pb-8 md:pt-24 md:pb-20 lg:rounded-t-[30px]">
+      <div className="jv-container">
+        <div className="flex flex-col items-start text-left">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -59,10 +59,10 @@ export default function HeroSection() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-6 w-full flex flex-col gap-3 md:mt-10 md:flex-row md:gap-4"
           >
-            <Button href={hero.ctaHref} variant="secondary" className="w-full md:w-auto">
+            <Button href={hero.ctaHref} variant="secondary" className="w-full shadow-none md:w-auto">
               {hero.cta}
             </Button>
-            <Button href={hero.ctaSecondaryHref} variant="outline" className="w-full md:w-auto">
+            <Button href={hero.ctaSecondaryHref} variant="outline" className="w-full shadow-none md:w-auto">
               {hero.ctaSecondary}
             </Button>
           </motion.div>

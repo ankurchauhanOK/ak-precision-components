@@ -7,8 +7,8 @@ import { videoStory } from "@/data/smartFactory";
 
 export default function PrecisionInMotionSection() {
   return (
-    <section className="bg-warm-bg pt-2 pb-6 md:pt-0 md:pb-24">
-      <div className="w-full">
+    <section className="jv-shell bg-paper pt-2 pb-6 md:pt-0 md:pb-24">
+      <div className="jv-container">
         <div className="flex flex-col items-center text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}

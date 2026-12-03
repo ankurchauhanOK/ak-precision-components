@@ -14,9 +14,24 @@
   --white: #FFFFFF;
   --black: #0A0A0A;
 
+  /* Editorial manufacturing palette — a warmer paper and a near-black
+     forest used for the full-bleed sections, with AKPC green as the signal. */
+  --paper: #f5f3ec;
+  --paper-deep: #ebe8df;
+  --ink: #0b0f0c;
+  --ink-soft: #141a16;
+  --ink-muted: #5d645f;
+  --ink-muted-dark: #a7ada6;
+  --line: rgba(11, 15, 12, 0.14);
+  --line-dark: rgba(245, 243, 236, 0.14);
+  --signal: #5d8f68;
+  --signal-light: #8fb79a;
+
   /* Typography system */
   --font-primary: var(--font-inter), "Inter", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", sans-serif;
+  --font-technical: var(--font-geist-mono), "Geist Mono", ui-monospace,
+    "SFMono-Regular", monospace;
 
   --text-section-label: 0.875rem;
   --text-section-description: 1.5rem;
@@ -42,8 +57,19 @@
   --color-viewport-bg: var(--viewport-bg);
   --color-nav-text: var(--nav-text);
   --color-nav-icon: var(--nav-icon);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-muted-dark: var(--ink-muted-dark);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --color-signal: var(--signal);
+  --color-signal-light: var(--signal-light);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-technical: var(--font-geist-mono);
   --font-display: var(--font-inter);
   --shadow-soft: 0 12px 32px rgba(23, 37, 31, 0.08);
   --shadow-btn: 0 1.67px 4.18px rgba(181, 186, 203, 0.31),
@@ -143,6 +169,114 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+
+  /* Editorial manufacturing system — technical labels, display headings,
+     and the full-bleed light/dark section rhythm used on the homepage. */
+  .jv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-technical);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .jv-eyebrow::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .jv-display {
+    font-family: var(--font-primary);
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .jv-display {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .jv-display {
+      font-size: clamp(2.5rem, 3.6vw, 3.85rem);
+    }
+  }
+
+  .jv-heading {
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  .jv-lede {
+    font-family: var(--font-primary);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .jv-label {
+    font-family: var(--font-technical);
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .jv-section {
+    padding-block: clamp(4.5rem, 9vw, 8.75rem);
+  }
+
+  .jv-shell {
+    margin-inline: -0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .jv-shell {
+      margin-inline: -4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .jv-shell {
+      margin-inline: -7.5rem;
+    }
+  }
+
+  .jv-container {
+    width: 100%;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .jv-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .jv-container {
+      padding-inline: 2rem;
+    }
+  }
 }
 
 @media (max-width: 1024px) {
@@ -175,4 +309,21 @@
 @keyframes slide-in-right {
   from { opacity: 0; transform: translateX(24px); }
   to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes jv-scan {
+  0% { left: 0; }
+  50% { left: calc(100% - 5px); }
+  100% { left: 0; }
+}
+
+.jv-scan-dot {
+  animation: jv-scan 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv-scan-dot {
+    animation: none;
+    left: 0;
+  }
 }
