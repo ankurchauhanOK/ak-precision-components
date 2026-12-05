@@ -66,7 +66,7 @@ Do not use 700–800 weights for headings or labels. Keep headings at or below 6
 
 ## Components
 - `Container` — centered 924px wrapper.
-- `Button` — primary green pill; secondary paper; outline; softGhost secondary with a translucent warm body, solid label, and a 36px circular arrow capsule. Keep the label on one line.
+- `Button` — primary green pill; secondary paper; outline. The homepage secondary CTA is a dedicated horizontal pill with a translucent white body and a 36px AKPC-green circular arrow badge; keep the label on one line.
 - `AnimatedSection` — reduced-motion-aware reveal.
 - `SectionHeader` — eyebrow, display heading, 24px description.
 - `TechnicalArt` — light blueprint SVGs; wrapper supplies paper grid/glow. Do not add SVG IDs or dark frame rectangles.

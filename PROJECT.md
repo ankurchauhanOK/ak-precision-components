@@ -33,10 +33,10 @@ npm run lint
 ```
 
 ## Current state
-- `main` includes the compact homepage with restored Precision in Motion video, scenic closing, and the Soft Ghost CTA refinement.
+- `main` includes the compact homepage with restored Precision in Motion video, scenic closing, and the earlier Soft Ghost CTA refinement; the Circular Arrow Pill correction is uncommitted.
 - The compact homepage was merged at `9613f25` and deployed to Vercel production.
 - Homepage: Hero → Precision in Motion video → Component families → Process → contact CTA → scenic closing, with a one-row footer below the panel.
-- The secondary “Explore Manufacturing” CTA uses the softGhost Button variant: translucent warm body, solid label, circular arrow capsule, single-line label, and reduced-motion-safe hover.
+- The secondary “Explore Manufacturing” CTA is a dedicated horizontal pill: 48px high, translucent white body, dark-green one-line label, and a 36px AKPC-green circular arrow badge with a white up-right arrow. The primary “Talk to AKPC” Button is unchanged.
 - Removed homepage sections (Capabilities, Capacity, Industries, Quality, Business Solutions, Manufacturing Highlights) remain available on their dedicated routes and component files.
 - Homepage uses one continuous warm-paper surface with light blueprint illustrations.
 - Content is frozen: do not change industries, manufacturing claims, capacity figures, or quality information without approval.

@@ -24,12 +24,11 @@
 - QA at 390/768/1024/1280/1440: no horizontal overflow, no dark section backgrounds, no removed-section text, video plays on desktop and mobile, plane visible and crop-safe, footer compact and outside the panel.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
 
-## Soft Ghost Arrow Pill
-- Added a `softGhost` Button variant for the secondary “Explore Manufacturing” CTA: translucent warm body, solid ink label, subtle border and blur, 36px circular arrow capsule, and a 1px hover lift.
-- Committed on `main`.
-- Labels stay on one line; desktop CTA buttons are equal width at 248px; mobile buttons remain full width.
-- Reduced motion removes the lift and transition while preserving the background change.
-- QA at 390/768/1024/1440: no wrapping, no overflow, balanced alignment, correct hover and reduced-motion behavior.
+## Circular Arrow Pill (uncommitted)
+- Replaced the committed `softGhost` Button variant with a dedicated horizontal secondary CTA on the homepage: 48px high, translucent white body, one-line dark-green label, and a 36px AKPC-green circular badge containing a white up-right arrow.
+- Restored the primary “Talk to AKPC” Button to its original 210×52 desktop size, colors, type, radius, and hover; the shared Button API no longer has a `softGhost` variant.
+- Contact section returns to its compact height: 288px at 1440, 307px at 1024, 414px at 390.
+- QA at 390/1024/1440: both CTAs are horizontal pills, only the arrow badge is circular, the secondary label stays on one line, and there is no overflow.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
 
 ## Hybrid AI setup
@@ -47,8 +46,10 @@
 - Internal pages still have page-specific white hero bands; they were not part of the homepage refinement.
 - Capacity/compliance claims remain intentionally unverified and should not be expanded without evidence.
 - `AGENTS.md` previously contained stale palette/font information; project docs now record the actual system.
+- The Circular Arrow Pill correction and related doc updates are uncommitted pending approval.
 
 ## Next
-1. Connect Gemini, Groq, and OpenRouter through `/connect`; verify free models and tool calling.
-2. Decide local fallback: free memory, try a smaller 0.8B model, or use direct Ollama only.
-3. Resolve content decisions separately; do not change copy during visual work.
+1. Review the uncommitted Circular Arrow Pill correction and docs; commit only after approval.
+2. Connect Gemini, Groq, and OpenRouter through `/connect`; verify free models and tool calling.
+3. Decide local fallback: free memory, try a smaller 0.8B model, or use direct Ollama only.
+4. Resolve content decisions separately; do not change copy during visual work.
