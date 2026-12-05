@@ -183,7 +183,7 @@ export const industriesSection = {
 };
 
 export const processSection = {
-  eyebrow: "04 · Process",
+  eyebrow: "Process",
   headingLines: ["From drawing", "to finished component."],
   description:
     "A structured manufacturing process focused on understanding customer requirements, machining accuracy and consistent component quality.",

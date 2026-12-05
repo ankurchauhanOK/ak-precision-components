@@ -7,24 +7,47 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # AK Precision Components Website
 
 ## Commands
-- `npm run dev` - Start development server
-- `npm run build` - Production build
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
+- `npm run dev` — start development server
+- `npm run build` — production build
+- `npm run start` — production server
+- `npm run lint` — ESLint
 
-## Tech Stack
+## Stack
 - Next.js 16.2.11 (App Router)
 - TypeScript
 - Tailwind CSS v4
 - Framer Motion
 - @heroicons/react
-- Geist (variable font via next/font/google)
-- Typography: max weight 600 (headings), 500 (labels/buttons), 400 (body); hero 48-52px, section headings 32-40px
+- Inter + Geist Mono via `next/font`
+- Vercel production deployment
+
+## Design system
+- Warm paper surface `#F5F3EC`; viewport `#E8E8E8`
+- Deep ink `#17251F`; muted text `#5D645F`
+- AKPC green `#5D8F68`; dark green `#4A7556`
+- One continuous light homepage surface; no dark section backgrounds
+- KREE8-informed proportions and typography, adapted to AKPC
+- Read `DESIGN.md` before visual changes
+
+## Project docs
+Read these before starting work:
+- `PROJECT.md` — purpose, architecture, routes
+- `DESIGN.md` — visual system and component rules
+- `PROGRESS.md` — completed work and known issues
+- `TASKS.md` — current priorities
+- `REFERENCE.md` — technical findings and references
 
 ## Conventions
-- All components in `src/components/` organized by feature
+- Components in `src/components/`, organized by feature
 - Pages in `src/app/` using App Router
 - Use `Container` and `Section` wrappers for consistent spacing
-- Framer Motion for animations via `AnimatedSection` wrapper
+- Framer Motion via `AnimatedSection`
 - Tailwind classes only (no CSS modules)
-- Design system colors: navy (#0A1628), accent-blue (#2563EB), gray-metallic (#6B7280), gray-light (#F3F4F6)
+- Keep content and section order unless explicitly asked to change them
+
+## Guardrails
+- Do not invent manufacturing capabilities, machine specifications, certifications, or capacity figures.
+- Do not modify website source without an approved task.
+- Do not expose API keys, credentials, or secrets in chat, logs, docs, or Git.
+- Do not commit automatically.
+- Verify with type-check, lint, and build before reporting completion.

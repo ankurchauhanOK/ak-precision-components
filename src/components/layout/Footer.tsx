@@ -1,90 +1,46 @@
 import Link from "next/link";
 
-const footerLinks = {
-  Manufacturing: [
-    { label: "CNC Turning", href: "/manufacturing/cnc-turning" },
-    { label: "VMC Machining", href: "/manufacturing/vmc" },
-    { label: "Materials", href: "/manufacturing/materials" },
-    { label: "Quality", href: "/manufacturing/quality" },
-    { label: "Gallery", href: "/manufacturing/gallery" },
-  ],
-  Software: [
-    { label: "Smart Factory Lite", href: "/smart-factory" },
-    { label: "Factory ERP", href: "/software/factory-erp" },
-    { label: "Production Management", href: "/software/production-management" },
-    { label: "Inventory", href: "/software/inventory" },
-    { label: "Quality Control", href: "/software/quality-control" },
-    { label: "Machine Monitoring", href: "/software/machine-monitoring" },
-  ],
-  "Industrial Partner Network": [
-    { label: "Industrial Service", href: "/partner-network" },
-    { label: "Automation & Integration", href: "/partner-network" },
-    { label: "Gauging & Inspection", href: "/partner-network" },
-    { label: "Installation & Commissioning", href: "/partner-network" },
-    { label: "Become a Partner", href: "/contact" },
-  ],
-  Company: [
-    { label: "About", href: "/about" },
-    { label: "Projects", href: "/projects" },
-    { label: "Careers", href: "/careers" },
-    { label: "Contact", href: "/contact" },
-  ],
-};
+const footerLinks = [
+  { label: "Manufacturing", href: "/manufacturing" },
+  { label: "Software", href: "/software" },
+  { label: "Projects", href: "/projects" },
+  { label: "Partner Network", href: "/partner-network" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-paper text-ink">
-      <div className="jv-container py-14 md:py-16">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-baseline text-[24px] font-semibold tracking-[-0.04em] text-ink"
-            >
-              AKPC<span className="text-action-green-dark">.</span>
-            </Link>
-            <p className="meta-label mt-2 text-ink-muted">Precision Components</p>
-            <p className="mt-5 max-w-[300px] text-[15px] leading-[1.65] text-ink-muted">
-              Precision component manufacturing, factory software and an
-              expanding industrial partner network.
-            </p>
-            <p className="meta-label mt-8 text-ink-muted">
-              Rudrapur · Uttarakhand · India
-            </p>
-          </div>
-
-          <nav
-            className="grid grid-cols-1 gap-x-6 gap-y-10 text-left sm:grid-cols-2 md:gap-x-10"
-            aria-label="Footer"
+    <footer className="mx-auto mt-7 w-full max-w-[1100px] px-5 pb-8 sm:px-6 lg:mt-8 lg:px-0 lg:pb-10">
+      <div className="flex flex-col gap-5 border-t border-ink/10 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <Link
+            href="/"
+            className="text-[18px] font-semibold tracking-[-0.04em] text-ink"
           >
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h2 className="meta-label text-ink-muted">{title}</h2>
-                <ul className="mt-4 space-y-3">
-                  {links.map((link) => (
-                    <li key={`${title}-${link.label}`}>
-                      <Link
-                        href={link.href}
-                        className="text-[14px] font-normal leading-[1.5] text-ink-muted transition-colors duration-200 hover:text-ink"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+            AKPC<span className="text-action-green-dark">.</span>
+          </Link>
+          <span className="meta-label text-ink-muted">Precision Components</span>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-ink-muted sm:flex-row sm:items-center sm:justify-between md:mt-16">
-          <p className="font-mono uppercase tracking-[0.12em]">
-            &copy; {new Date().getFullYear()} AK Precision Components
-          </p>
-          <p className="font-mono uppercase tracking-[0.12em]">
-            Manufacturing. Software. Industrial Expertise.
-          </p>
-        </div>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-ink-muted lg:gap-x-5 lg:text-[13px]"
+        >
+          {footerLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition-colors duration-200 hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+          &copy; {new Date().getFullYear()} AK Precision Components
+        </p>
       </div>
     </footer>
   );

@@ -4,32 +4,41 @@ import { contactSection } from "@/data/homepage";
 
 export default function ContactSection() {
   return (
-    <section className="jv-shell jv-section border-t border-line bg-paper">
+    <section className="jv-shell border-t border-line bg-paper py-10 md:py-14">
       <div className="jv-container">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-          <AnimatedSection>
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <AnimatedSection className="max-w-[520px]">
             <p className="jv-eyebrow text-ink-muted">{contactSection.eyebrow}</p>
-            <h2 className="jv-display mt-4 max-w-[540px] text-ink">
+            <h2 className="jv-display mt-4 max-w-[520px] text-ink">
               {contactSection.headingLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </h2>
-            <p className="jv-lede mt-6 max-w-[540px] text-ink-muted">
+            <p className="mt-4 max-w-[460px] text-[15px] leading-[1.65] text-ink-muted md:text-base">
               {contactSection.description}
             </p>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.05}>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-              <Button href={contactSection.primaryHref} variant="primary" className="w-full sm:flex-1 lg:flex-none">
-                {contactSection.primaryCta}
-              </Button>
-              <Button href={contactSection.secondaryHref} variant="outline" className="w-full sm:flex-1 lg:flex-none">
-                {contactSection.secondaryCta}
-              </Button>
-            </div>
+          <AnimatedSection
+            delay={0.05}
+            className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-col"
+          >
+            <Button
+              href={contactSection.primaryHref}
+              variant="primary"
+              className="w-full sm:flex-1 lg:w-[210px] lg:flex-none"
+            >
+              {contactSection.primaryCta}
+            </Button>
+            <Button
+              href={contactSection.secondaryHref}
+              variant="outline"
+              className="w-full sm:flex-1 lg:w-[210px] lg:flex-none"
+            >
+              {contactSection.secondaryCta}
+            </Button>
           </AnimatedSection>
         </div>
       </div>

@@ -35,8 +35,8 @@ export default function RootLayout({
           <div className="flex-1 lg:min-h-0 lg:overflow-y-auto lg:px-[10px] lg:pb-[10px] lg:pt-[60px]">
             <div className="mx-3 mt-3 overflow-hidden rounded-[24px] bg-paper shadow-soft lg:mx-auto lg:mt-0 lg:min-h-[calc(100dvh-70px)] lg:w-full lg:max-w-[1100px] lg:rounded-[30px]">
               <main>{children}</main>
-              <Footer />
             </div>
+            <Footer />
           </div>
         </div>
       </body>
