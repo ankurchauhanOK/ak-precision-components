@@ -23,19 +23,20 @@ export default function ContactSection() {
 
           <AnimatedSection
             delay={0.05}
-            className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-col"
+            className="flex flex-col gap-3 sm:flex-row lg:w-[248px] lg:shrink-0 lg:flex-col"
           >
             <Button
               href={contactSection.primaryHref}
               variant="primary"
-              className="w-full sm:flex-1 lg:w-[210px] lg:flex-none"
+              className="w-full sm:flex-1 lg:flex-none"
             >
               {contactSection.primaryCta}
             </Button>
             <Button
               href={contactSection.secondaryHref}
-              variant="outline"
-              className="w-full sm:flex-1 lg:w-[210px] lg:flex-none"
+              variant="softGhost"
+              arrow
+              className="w-full sm:flex-1 lg:flex-none"
             >
               {contactSection.secondaryCta}
             </Button>

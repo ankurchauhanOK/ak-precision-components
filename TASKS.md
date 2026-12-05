@@ -6,9 +6,11 @@
 - [x] Add the scenic closing image with paper fade and panel-radius clip.
 - [x] Reduce the global footer to one row and move it outside the rounded panel.
 - [x] QA at 390/768/1024/1280/1440; `tsc`, ESLint, and production build pass.
+- [x] Refine the secondary CTA as a Soft Ghost Arrow Pill with a single-line label and circular arrow.
+- [x] Review and commit the compact homepage as `9613f25`; deploy to Vercel production.
+- [x] Commit the Soft Ghost CTA refinement and project docs.
 
 ## Current priorities
-- [ ] Review the uncommitted homepage redesign and project docs; keep uncommitted until approved.
 - [ ] Connect Google Gemini, Groq, and OpenRouter via `/connect` using free tiers.
 - [ ] Verify free coding/tool-calling models and record exact limits.
 - [ ] Decide the local fallback path:
@@ -25,7 +27,6 @@
 - [ ] Decide whether internal pages should adopt the homepage paper system.
 
 ## Deferred
-- [ ] Commit the homepage redesign and project docs after review.
 - [ ] Clean or ignore `reference/` QA screenshots and `opencode.json` as appropriate.
 - [ ] Consider a 4B local model only after 2B works and memory allows; do not download now.
 

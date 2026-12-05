@@ -6,21 +6,30 @@
 - Light blueprint illustrations; machine photos unchanged.
 - 52px desktop hero, 34px mobile hero; 24px section descriptions; 19px card titles.
 - Panel max 1100px, reading column 660px, wide content 860px.
-- Footer moved outside `<main>` and converted to a light 2-column layout.
+- Footer moved outside `<main>`; later reduced to a single row below the rounded panel.
 - Responsive QA at 1440, 1280, 1024, 768, and 390.
 - Fixed ACE VMC image, Capacity balance, duplicate Quality CTA, unequal Industry cards, duplicate SVG IDs.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static entries.
 - Merged to `main` at `8585c78`; Vercel production deployment is READY.
 - 21st.dev MCP authentication fixed with a file-based Bearer key outside Git.
 
-## Compact homepage and scenic close (uncommitted)
+## Compact homepage and scenic close
 - Homepage structure: Hero → Precision in Motion video → Component families → Process → compact contact CTA → scenic closing.
+- Committed as `9613f25` and deployed to Vercel production.
 - Restored the original Precision in Motion video section after the Hero: unchanged component, 16:9 player, `/videos/cnc-to-vmc.mp4`, and the CNC Turning → Precision Component → VMC Machining → Finished Part steps.
 - Removed Capabilities, Capacity, Industries, Quality & Compliance, Business Solutions, and Manufacturing Highlights from the homepage only; their components and dedicated routes remain.
 - Contact band shortened to one CTA row; Process eyebrow no longer carries obsolete section numbering.
 - Added `ScenicClosing`: 2400×1000 composite of Unsplash rolling hills and a small vintage propeller plane, sage-graded with a baked paper fade and a CSS top mask; 320/380/460px heights.
 - Footer reduced to one row (mark, six essential links, copyright) and moved outside the rounded paper panel onto the viewport surface.
 - QA at 390/768/1024/1280/1440: no horizontal overflow, no dark section backgrounds, no removed-section text, video plays on desktop and mobile, plane visible and crop-safe, footer compact and outside the panel.
+- `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
+
+## Soft Ghost Arrow Pill
+- Added a `softGhost` Button variant for the secondary “Explore Manufacturing” CTA: translucent warm body, solid ink label, subtle border and blur, 36px circular arrow capsule, and a 1px hover lift.
+- Committed on `main`.
+- Labels stay on one line; desktop CTA buttons are equal width at 248px; mobile buttons remain full width.
+- Reduced motion removes the lift and transition while preserving the background change.
+- QA at 390/768/1024/1440: no wrapping, no overflow, balanced alignment, correct hover and reduced-motion behavior.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
 
 ## Hybrid AI setup
@@ -36,12 +45,10 @@
 - 8 GB unified memory and heavy swap make local OpenCode use impractical without freeing memory or using a smaller model.
 - No documented automatic provider/quota failover in OpenCode; use manual switching.
 - Internal pages still have page-specific white hero bands; they were not part of the homepage refinement.
-- Compact homepage, scenic asset, footer, and doc updates are uncommitted pending approval.
 - Capacity/compliance claims remain intentionally unverified and should not be expanded without evidence.
 - `AGENTS.md` previously contained stale palette/font information; project docs now record the actual system.
 
 ## Next
-1. Review the uncommitted homepage redesign and docs; commit only after approval.
-2. Connect Gemini, Groq, and OpenRouter through `/connect`; verify free models and tool calling.
-3. Decide local fallback: free memory, try a smaller 0.8B model, or use direct Ollama only.
-4. Resolve content decisions separately; do not change copy during visual work.
+1. Connect Gemini, Groq, and OpenRouter through `/connect`; verify free models and tool calling.
+2. Decide local fallback: free memory, try a smaller 0.8B model, or use direct Ollama only.
+3. Resolve content decisions separately; do not change copy during visual work.

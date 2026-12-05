@@ -1,7 +1,7 @@
 # AK Precision Components Website
 
 ## Purpose
-Marketing and capability website for AK Precision Components, an precision manufacturing business. The site presents manufacturing services, software, projects, industries, quality, and contact information.
+Marketing and capability website for AK Precision Components, a precision manufacturing business. The site presents manufacturing services, software, projects, industries, quality, and contact information.
 
 ## Stack
 - Next.js 16.2.11, App Router
@@ -33,8 +33,10 @@ npm run lint
 ```
 
 ## Current state
-- `main` at `8585c78` — KREE8-informed homepage refinement merged and deployed.
-- Uncommitted compact homepage: Hero → Precision in Motion video → Component families → Process → contact CTA → scenic closing, with a one-row footer below the panel.
+- `main` includes the compact homepage with restored Precision in Motion video, scenic closing, and the Soft Ghost CTA refinement.
+- The compact homepage was merged at `9613f25` and deployed to Vercel production.
+- Homepage: Hero → Precision in Motion video → Component families → Process → contact CTA → scenic closing, with a one-row footer below the panel.
+- The secondary “Explore Manufacturing” CTA uses the softGhost Button variant: translucent warm body, solid label, circular arrow capsule, single-line label, and reduced-motion-safe hover.
 - Removed homepage sections (Capabilities, Capacity, Industries, Quality, Business Solutions, Manufacturing Highlights) remain available on their dedicated routes and component files.
 - Homepage uses one continuous warm-paper surface with light blueprint illustrations.
 - Content is frozen: do not change industries, manufacturing claims, capacity figures, or quality information without approval.
