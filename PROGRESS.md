@@ -24,12 +24,21 @@
 - QA at 390/768/1024/1280/1440: no horizontal overflow, no dark section backgrounds, no removed-section text, video plays on desktop and mobile, plane visible and crop-safe, footer compact and outside the panel.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
 
-## Circular Arrow Pill (uncommitted)
+## Circular Arrow Pill
+- Committed as `cc0c969` and deployed to Vercel production.
 - Replaced the committed `softGhost` Button variant with a dedicated horizontal secondary CTA on the homepage: 48px high, translucent white body, one-line dark-green label, and a 36px AKPC-green circular badge containing a white up-right arrow.
 - Restored the primary “Talk to AKPC” Button to its original 210×52 desktop size, colors, type, radius, and hover; the shared Button API no longer has a `softGhost` variant.
 - Contact section returns to its compact height: 288px at 1440, 307px at 1024, 414px at 390.
 - QA at 390/1024/1440: both CTAs are horizontal pills, only the arrow badge is circular, the secondary label stays on one line, and there is no overflow.
 - `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
+
+## Typography — Cabinet Grotesk + General Sans
+- Self-hosted official Fontshare variable WOFF2: Cabinet Grotesk for display, General Sans for body/UI; Geist Mono retained for technical labels and footer copyright.
+- Applied site-wide through `next/font/local` tokens and display/body CSS variables; Inter removed.
+- QA at 390/768/1024/1280/1440: h1 remains three lines at every width, no horizontal overflow, CTA labels single-line, fonts loaded with no fallback, CLS 0.
+- Internal spot checks on `/manufacturing`, `/about`, `/contact`, and `/software`: Cabinet headings, General Sans body, no overflow.
+- `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, and `npm run build` pass; 27 static routes.
+- Uncommitted pending release to GitHub and Vercel.
 
 ## Hybrid AI setup
 - Backed up OpenCode configs to `~/.config/opencode/backups/20261204-040806`.
@@ -46,10 +55,9 @@
 - Internal pages still have page-specific white hero bands; they were not part of the homepage refinement.
 - Capacity/compliance claims remain intentionally unverified and should not be expanded without evidence.
 - `AGENTS.md` previously contained stale palette/font information; project docs now record the actual system.
-- The Circular Arrow Pill correction and related doc updates are uncommitted pending approval.
 
 ## Next
-1. Review the uncommitted Circular Arrow Pill correction and docs; commit only after approval.
+1. Review, commit, push, and deploy the Cabinet Grotesk + General Sans typography release.
 2. Connect Gemini, Groq, and OpenRouter through `/connect`; verify free models and tool calling.
 3. Decide local fallback: free memory, try a smaller 0.8B model, or use direct Ollama only.
 4. Resolve content decisions separately; do not change copy during visual work.

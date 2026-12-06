@@ -36,8 +36,10 @@
   --art-metal: rgba(255, 255, 255, 0.55);
 
   /* Typography system */
-  --font-primary: var(--font-inter), "Inter", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", sans-serif;
+  --font-primary: var(--font-general-sans), "General Sans", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-family: var(--font-cabinet-grotesk), "Cabinet Grotesk",
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-technical: var(--font-geist-mono), "Geist Mono", ui-monospace,
     "SFMono-Regular", monospace;
 
@@ -75,10 +77,10 @@
   --color-line-dark: var(--line-dark);
   --color-signal: var(--signal);
   --color-signal-light: var(--signal-light);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-general-sans);
   --font-mono: var(--font-geist-mono);
   --font-technical: var(--font-geist-mono);
-  --font-display: var(--font-inter);
+  --font-display: var(--font-cabinet-grotesk);
   --shadow-soft: 0 18px 60px rgba(23, 37, 31, 0.09);
   --shadow-btn: 0 1px 2px rgba(23, 37, 31, 0.08);
   --animate-fade-in: fade-in 0.5s ease-out forwards;
@@ -97,7 +99,10 @@
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-display-family);
+  }
+
   h3,
   h4,
   h5,
@@ -141,17 +146,17 @@
 
   /* Large page titles and hero headings. */
   .page-title {
-    font-family: var(--font-primary);
+    font-family: var(--font-display-family);
     font-weight: var(--weight-semibold);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
   }
 
   .section-title {
-    font-family: var(--font-primary);
+    font-family: var(--font-display-family);
     font-weight: var(--weight-semibold);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
   }
 
   /* Card titles and descriptions — smaller than primary section content. */
@@ -202,20 +207,20 @@
   }
 
   .jv-display {
-    font-family: var(--font-primary);
+    font-family: var(--font-display-family);
     font-size: clamp(1.75rem, 2.2vw, 2.125rem);
     font-weight: var(--weight-semibold);
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
   .jv-heading {
-    font-family: var(--font-primary);
+    font-family: var(--font-display-family);
     font-size: clamp(2rem, 2.8vw, 2.75rem);
     font-weight: var(--weight-semibold);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 

@@ -9,7 +9,7 @@ Marketing and capability website for AK Precision Components, a precision manufa
 - Tailwind CSS v4
 - Framer Motion
 - @heroicons/react
-- Inter + Geist Mono via `next/font`
+- Cabinet Grotesk + General Sans self-hosted via `next/font/local`; Geist Mono via `next/font/google`
 - Vercel production deployment
 
 ## Architecture
@@ -33,10 +33,11 @@ npm run lint
 ```
 
 ## Current state
-- `main` includes the compact homepage with restored Precision in Motion video, scenic closing, and the earlier Soft Ghost CTA refinement; the Circular Arrow Pill correction is uncommitted.
+- `main` includes the compact homepage with restored Precision in Motion video, scenic closing, and the Circular Arrow Pill CTA; the typography migration is uncommitted pending release.
 - The compact homepage was merged at `9613f25` and deployed to Vercel production.
 - Homepage: Hero → Precision in Motion video → Component families → Process → contact CTA → scenic closing, with a one-row footer below the panel.
 - The secondary “Explore Manufacturing” CTA is a dedicated horizontal pill: 48px high, translucent white body, dark-green one-line label, and a 36px AKPC-green circular arrow badge with a white up-right arrow. The primary “Talk to AKPC” Button is unchanged.
+- Site typography uses self-hosted Cabinet Grotesk for display and General Sans for body/UI; Geist Mono remains for technical labels.
 - Removed homepage sections (Capabilities, Capacity, Industries, Quality, Business Solutions, Manufacturing Highlights) remain available on their dedicated routes and component files.
 - Homepage uses one continuous warm-paper surface with light blueprint illustrations.
 - Content is frozen: do not change industries, manufacturing claims, capacity figures, or quality information without approval.

@@ -43,7 +43,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="mt-5 max-w-[820px] text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-deep-forest sm:text-[clamp(38px,5vw,52px)] md:mt-6"
+            className="mt-5 max-w-[820px] text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-deep-forest sm:text-[clamp(38px,5vw,52px)] sm:leading-[1.08] sm:tracking-[-0.028em] md:mt-6"
           >
             {hero.headline.map((line, i) => (
               <Fragment key={i}>

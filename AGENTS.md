@@ -18,7 +18,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Tailwind CSS v4
 - Framer Motion
 - @heroicons/react
-- Inter + Geist Mono via `next/font`
+- Cabinet Grotesk + General Sans self-hosted via `next/font/local`; Geist Mono via `next/font/google`
 - Vercel production deployment
 
 ## Design system

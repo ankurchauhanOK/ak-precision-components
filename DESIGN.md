@@ -22,18 +22,24 @@ Rules:
 - No new colors or decorative gradients.
 
 ## Typography
-Fonts: Inter for all UI and headings; Geist Mono only for technical metadata.
+Display: **Cabinet Grotesk** (Fontshare, ITF FFL) for the hero, page titles, section titles, `.jv-display`, and `.jv-heading`.
+Body/UI: **General Sans** (Fontshare, ITF FFL) for body copy, card titles and descriptions, navigation, buttons, labels, and footer.
+Technical: **Geist Mono** via `next/font/google` for `.jv-label`, footer copyright, and technical metadata.
 
-| Role | Size / weight / leading |
+Both Fontshare faces are self-hosted from the official variable WOFF2 files. Do not modify, subset, or convert them.
+
+| Role | Size / weight / leading / tracking |
 |---|---|
-| Hero | 34px mobile, 38–52px desktop / 600 / 1.10 / −0.03em |
-| Section display | 28–34px / 600 / 1.12 / −0.025em |
-| Prominent description | 20–24px / 500 / 1.60 / −0.015em |
-| Card title | 19px / 500 / 1.30 / −0.01em |
-| Body | 16px desktop, 15px mobile / 400 / 1.60 |
-| Section label | 14px / 500 / uppercase / 0.12em |
-| Navigation | 16px / 500 |
-| Buttons | 15px / 500 |
+| Hero | 34px mobile, 38–52px desktop / Cabinet 600 / 1.10 mobile, 1.08 desktop / −0.03em mobile, −0.028em desktop |
+| Page title | Cabinet 600 / 1.08 / −0.028em |
+| Section display | 28–34px / Cabinet 600 / 1.12 / −0.022em |
+| Large display | 32–44px / Cabinet 600 / 1.08 / −0.022em |
+| Prominent description | 20–24px / General 500 / 1.60 / −0.015em |
+| Card title | 19px / General 500 / 1.30 / −0.01em |
+| Body | 16px desktop, 15px mobile / General 400 / 1.60 |
+| Section label | 14px / General 500 / uppercase / 0.12em |
+| Navigation | 16px / General 500 |
+| Buttons | 15px / General 500 |
 
 Do not use 700–800 weights for headings or labels. Keep headings at or below 600.
 

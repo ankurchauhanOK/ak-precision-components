@@ -15,6 +15,13 @@
 - License: Unsplash License — free commercial use and modification, attribution not required. Record new sources if the asset is replaced.
 - Built-in image generation was unavailable (empty API balance); this is a licensed photo composite, not a generated image.
 
+## Typography fonts
+- Official sources: `https://www.fontshare.com/fonts/cabinet-grotesk`, `https://www.fontshare.com/fonts/general-sans`.
+- Local files: `src/app/fonts/CabinetGrotesk-Variable.woff2` — 41,920 bytes, SHA-256 `8d5d1213c3913508dcf8b2c76c8c0a91a559529736fab33ad89a5c7030a1d8d9`; `src/app/fonts/GeneralSans-Variable.woff2` — 38,132 bytes, SHA-256 `49d3fbd2f1bcc9850d8d939cabf107d6ade508ce08419fca466b06879e4a0a8e`.
+- Use: Cabinet Grotesk for display; General Sans for body and UI; Geist Mono for technical labels.
+- License: ITF Free Font License v2.0. Free for commercial use and self-hosting; no modification, subsetting, format conversion, renaming/metadata changes, redistribution, or serving to third parties without consent. The local files are official and unmodified.
+- Implementation: `next/font/local` with `weight: "100 900"` for Cabinet and `weight: "200 700"` for General, `display: "swap"`. Geist Mono remains `next/font/google`.
+
 ## Hardware and storage
 - MacBook Air M3, 8 cores, 8 GB unified memory, macOS 15.7.4.
 - Storage: 228 GB total; ~19 GB free before the 3.1 GB model download.

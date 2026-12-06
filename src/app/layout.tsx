@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/layout/Sidebar";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/data/smartFactory";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const cabinetGrotesk = localFont({
+  src: "./fonts/CabinetGrotesk-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-cabinet-grotesk",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const generalSans = localFont({
+  src: "./fonts/GeneralSans-Variable.woff2",
+  weight: "200 700",
+  variable: "--font-general-sans",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const geistMono = Geist_Mono({
@@ -28,7 +39,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${cabinetGrotesk.variable} ${generalSans.variable} ${geistMono.variable} scroll-smooth`}
+    >
       <body className="flex min-h-screen flex-col bg-viewport-bg font-sans text-ink antialiased lg:h-screen lg:flex-row lg:overflow-hidden">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">

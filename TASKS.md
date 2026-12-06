@@ -7,12 +7,13 @@
 - [x] Reduce the global footer to one row and move it outside the rounded panel.
 - [x] QA at 390/768/1024/1280/1440; `tsc`, ESLint, and production build pass.
 - [x] Refine the secondary CTA as a horizontal Circular Arrow Pill with a single-line label and a 36px AKPC-green arrow badge.
-- [x] Restore the primary “Talk to AKPC” button and compact contact section; replace the shared `softGhost` variant with the dedicated CTA (uncommitted).
+- [x] Restore the primary “Talk to AKPC” button and compact contact section; replace the shared `softGhost` variant with the dedicated CTA.
 - [x] Review and commit the compact homepage as `9613f25`; deploy to Vercel production.
 - [x] Commit the earlier Soft Ghost CTA refinement and project docs as `3a83633`.
+- [x] Migrate site-wide typography to self-hosted Cabinet Grotesk + General Sans, retaining Geist Mono for technical labels; QA at 390/768/1024/1280/1440 and all checks pass.
 
 ## Current priorities
-- [ ] Review the uncommitted Circular Arrow Pill correction and doc updates; commit only after approval.
+- [ ] Review, commit, push, and deploy the Cabinet Grotesk + General Sans typography release.
 - [ ] Connect Google Gemini, Groq, and OpenRouter via `/connect` using free tiers.
 - [ ] Verify free coding/tool-calling models and record exact limits.
 - [ ] Decide the local fallback path:
